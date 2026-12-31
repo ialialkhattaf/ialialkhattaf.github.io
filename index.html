@@ -195,6 +195,35 @@ section,footer{scroll-margin-top:76px}
 }
 .certs{grid-template-columns:1fr 1fr!important}
 
+
+/* certs on phones: compact horizontal cards */
+@media (max-width:700px){
+  .certs{grid-template-columns:1fr!important;gap:12px}
+  .cert{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:center;border-radius:14px}
+  .cert .im{aspect-ratio:1.41/1;border-bottom:none;border-inline-end:1px solid var(--line);width:100%;min-width:0}
+  .cert .im img{width:100%;height:100%;object-fit:contain;display:block}
+  .cert .bd{padding:12px 14px}
+  .cert .k{font-size:9.5px;letter-spacing:.06em}
+  .cert h3{font-size:15px;margin:4px 0 4px;line-height:1.35}
+  .cert p{font-size:12.5px;line-height:1.6}
+  .cert .ico{font-size:24px}
+}
+
+
+/* phones: swipe rows instead of long stacks */
+.swipe-hint{display:none}
+@media (max-width:700px){
+  .gal,.eps,.cre{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-28px;padding:0 28px 10px;scrollbar-width:none}
+  .gal::-webkit-scrollbar,.eps::-webkit-scrollbar,.cre::-webkit-scrollbar{display:none}
+  .gal>figure{flex:0 0 86%;scroll-snap-align:center}
+  .eps>a{flex:0 0 74%;scroll-snap-align:center}
+  .cre>.work{flex:0 0 80%;scroll-snap-align:center}
+  .swipe-hint{display:block;font-size:12.5px;color:var(--mute);margin:-4px 0 10px}
+  .case .swipe-hint,.pod .swipe-hint{color:#8FB0A4}
+  .hero{padding:56px 0 48px}
+  .num strong{font-size:32px}
+}
+
 /* creative */
 .cre{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .work{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
@@ -328,6 +357,7 @@ section,footer{scroll-margin-top:76px}
     <div><b>05</b><h4>الاعتماد والنشر</h4><p>اعتماد الضيف للحلقة، ثم النشر مع مسؤول المنصات.</p></div>
   </div>
   <div class="eps-h"><h3>حلقات مختارة</h3><span>أرقام المشاهدات من يوتيوب · ديسمبر 2026</span></div>
+  <div class="swipe-hint">اسحب لعرض المزيد ←</div>
   <div class="eps"><a class="ep" href="https://youtu.be/bcfn_l7BjPw" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/bcfn_l7BjPw/hqdefault.jpg" alt="ماعز السعودية.. كنز مخفي أم استثمار ذكي؟" loading="lazy"><i>▶ 50K</i></div><div class="bd"><h4>ماعز السعودية.. كنز مخفي أم استثمار ذكي؟</h4><span>بودكاست زراعي</span></div></a><a class="ep" href="https://youtu.be/dPpIZw498ZI" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/dPpIZw498ZI/hqdefault.jpg" alt="كيف تحول الزراعة إلى مصدر دخل مربح؟" loading="lazy"><i>▶ 24K</i></div><div class="bd"><h4>كيف تحول الزراعة إلى مصدر دخل مربح؟</h4><span>بودكاست زراعي</span></div></a><a class="ep" href="https://youtu.be/a8REM6v91-A" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/a8REM6v91-A/hqdefault.jpg" alt="هندسة الطبيعة: الكود الزراعي والمشاريع الزراعية" loading="lazy"><i>▶ 12K</i></div><div class="bd"><h4>هندسة الطبيعة: الكود الزراعي والمشاريع الزراعية</h4><span>بودكاست زراعي</span></div></a><a class="ep" href="https://youtu.be/8OXYzjLZcuo" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/8OXYzjLZcuo/hqdefault.jpg" alt="تجربة سعودية في تربية الديك الرومي" loading="lazy"><i>▶ 10K</i></div><div class="bd"><h4>تجربة سعودية في تربية الديك الرومي</h4><span>بودكاست زراعي</span></div></a><a class="ep" href="https://youtu.be/jOx03xOUCPg" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/jOx03xOUCPg/hqdefault.jpg" alt="المملكة وخطواتها نحو الاكتفاء الذاتي في الزراعة" loading="lazy"><i>▶ 4.4K</i></div><div class="bd"><h4>المملكة وخطواتها نحو الاكتفاء الذاتي في الزراعة</h4><span>بودكاست زراعي</span></div></a><a class="ep" href="https://youtu.be/2zmoYevmVnw" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/2zmoYevmVnw/hqdefault.jpg" alt="قطاع الدواجن.. من أكبر القطاعات عملًا واستهلاكًا" loading="lazy"><i>▶ 4.1K</i></div><div class="bd"><h4>قطاع الدواجن.. من أكبر القطاعات عملًا واستهلاكًا</h4><span>بودكاست زراعي</span></div></a></div>
   <a class="link" href="https://www.youtube.com/playlist?list=PLO3guxgSDXisI6rHUL8ISoVTxHRbAN023" target="_blank" rel="noopener">قائمة الحلقات على يوتيوب ←</a>
 </div></section>
@@ -374,6 +404,7 @@ section,footer{scroll-margin-top:76px}
     </div>
     <img src="saqr_cover.jpg" alt="غلاف رؤية محتوى نادي الصقر">
   </div>
+  <div class="swipe-hint">اسحب لعرض المزيد ←</div>
   <div class="gal">
     <figure><img src="saqr_idea.jpg" alt="الفكرة الكبرى"><figcaption><b>الفكرة الكبرى</b>قاموس الصّقارة: كل لحظة في الموسم لها كلمتها.</figcaption></figure>
     <figure><img src="saqr_goal.jpg" alt="بوستر الهدف"><figcaption><b>الحالي ← المقترح</b>بوستر الهدف بنفس القالب، مع المعلومة والقصة.</figcaption></figure>
@@ -406,6 +437,7 @@ section,footer{scroll-margin-top:76px}
     <div class="im"><img src="brewd_poster.jpg" alt="منشور حملة النمر العربي لبروود"></div>
     <div class="im"><video src="brewd.mp4" poster="brewd_v.jpg" controls preload="none" playsinline></video></div>
   </div>
+  <div class="swipe-hint">اسحب لعرض المزيد ←</div>
   <div class="cre">
     <div class="work">
       <div class="media"><video src="ahsa.mp4" poster="ah_4.jpg" controls preload="none" playsinline></video></div>
@@ -444,13 +476,13 @@ section,footer{scroll-margin-top:76px}
   </div>
   <div class="certs">
     <div class="cert"><div class="im"><img src="cert_cmi.jpg" alt="شهادة CMI"></div>
-      <div class="bd"><div class="k lat">CMI · 2026</div><h3>الاتصال المؤسسي الاستراتيجي (SCC)</h3><p>برنامج معتمد من معهد CMI البريطاني وفق معاييره المهنية، بعد دورة 5 أيام واختبار.</p></div></div>
+      <div class="bd"><div class="k lat">CMI · 2026</div><h3>الاتصال المؤسسي الاستراتيجي (SCC)</h3><p>معهد CMI البريطاني · دورة 5 أيام واختبار.</p></div></div>
     <div class="cert"><div class="im"><img src="cert_expo.jpg" alt="شهادة شكر المعرض الزراعي السعودي 42"></div>
-      <div class="bd"><div class="k lat">Ministry · Saudi Agriculture Expo 42</div><h3>شكر وتقدير · المعرض الزراعي السعودي</h3><p>بصفتي <b>مدير الفريق الإعلامي</b>، تقديرًا لجهودي في تغطية المعرض. موقّعة من المدير العام.</p></div></div>
+      <div class="bd"><div class="k lat">Ministry · Expo 42</div><h3>شكر المعرض الزراعي السعودي</h3><p>بصفتي <b>مدير الفريق الإعلامي</b> للمعرض. موقّعة من المدير العام.</p></div></div>
     <div class="cert"><div class="im"><img src="cert_saqr.jpg" alt="شهادة شكر نادي الصقر"></div>
-      <div class="bd"><div class="k lat">Al-Saqr FC</div><h3>شكر وتقدير من نادي الصقر</h3><p>تقديرًا لمساهمتي في دعم وتطبيق منظومة الحوكمة، وتعزيز جودة العمل المؤسسي. موقّعة من رئيس مجلس الإدارة والرئيس التنفيذي.</p></div></div>
+      <div class="bd"><div class="k lat">Al-Saqr FC</div><h3>شكر نادي الصقر</h3><p>لدعم وتطبيق <b>منظومة الحوكمة</b>. موقّعة من رئيس المجلس والرئيس التنفيذي.</p></div></div>
     <div class="cert"><div class="im"><div class="ico">GCAM</div></div>
-      <div class="bd"><div class="k lat">License · 2025–2028</div><h3>رخصة أخصائي علاقات عامة</h3><p>رخصة مهنية من الجهة المنظمة للإعلام في المملكة، سارية حتى 2028.</p></div></div>
+      <div class="bd"><div class="k lat">License · 2025–2028</div><h3>رخصة أخصائي علاقات عامة</h3><p>رخصة مهنية من الجهة المنظمة للإعلام، سارية حتى 2028.</p></div></div>
   </div>
 </div></section>
 
