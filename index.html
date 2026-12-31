@@ -180,6 +180,21 @@ section{padding:100px 0}
 .cert p{font-size:14.5px;color:var(--ink2)}
 .cert .ico{height:100%;display:flex;align-items:center;justify-content:center;font-family:Alexandria;font-weight:800;font-size:54px;color:var(--accent)}
 
+
+/* jump bar */
+.nav{gap:6px!important}
+.nav a{padding:6px 12px;border-radius:999px;white-space:nowrap;transition:.2s}
+.nav a.on{background:var(--ink);color:var(--paper)}
+section,footer{scroll-margin-top:76px}
+@media (max-width:900px){
+  .top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:8px}
+  .nav{display:flex!important;order:3;width:100%;overflow-x:auto;scrollbar-width:none;font-size:13.5px;margin:0 -4px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{border:1px solid var(--line);background:#fff8}
+  section,footer{scroll-margin-top:118px}
+}
+.certs{grid-template-columns:1fr 1fr!important}
+
 /* creative */
 .cre{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .work{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
@@ -230,12 +245,13 @@ section{padding:100px 0}
 
 <header class="top"><div class="wrap">
   <a class="mark" href="#">الخطاف<span>.</span></a>
-  <nav class="nav">
+  <nav class="nav" id="jump">
     <a href="#services">ماذا أقدّم</a>
     <a href="#podcast">البودكاست</a>
     <a href="#ministry">الفعاليات</a>
     <a href="#saqr">عالم الصّقارة</a>
     <a href="#creative">أعمال إبداعية</a>
+    <a href="#certs">الشهادات والتقدير</a>
   </nav>
   <a class="cta" href="#contact">تواصل معي</a>
 </div></header>
@@ -327,6 +343,7 @@ section{padding:100px 0}
       <div class="bd"><div class="k lat">Event · 2025</div><h3>المعرض الزراعي السعودي · النسخة 42</h3>
         <div class="stat"><div><strong>9</strong><span>أعضاء في فريقي</span></div><div><strong>4</strong><span>أيام تغطية حية</span></div></div>
         <ul><li>قدت الفريق الإعلامي للوزارة بالصور والفيديو</li><li>تغطية وفد إلى وفدين رسميين يوميًا، منها وفود دولية</li><li>شهادة شكر وتقدير، ومشاركة في فريق نسخة 2024</li></ul>
+        <a class="link" href="#certs">شاهد شهادة الشكر ←</a>
       </div>
     </div>
     <div class="panel">
@@ -428,10 +445,12 @@ section{padding:100px 0}
   <div class="certs">
     <div class="cert"><div class="im"><img src="cert_cmi.jpg" alt="شهادة CMI"></div>
       <div class="bd"><div class="k lat">CMI · 2026</div><h3>الاتصال المؤسسي الاستراتيجي (SCC)</h3><p>برنامج معتمد من معهد CMI البريطاني وفق معاييره المهنية، بعد دورة 5 أيام واختبار.</p></div></div>
+    <div class="cert"><div class="im"><img src="cert_expo.jpg" alt="شهادة شكر المعرض الزراعي السعودي 42"></div>
+      <div class="bd"><div class="k lat">Ministry · Saudi Agriculture Expo 42</div><h3>شكر وتقدير · المعرض الزراعي السعودي</h3><p>بصفتي <b>مدير الفريق الإعلامي</b>، تقديرًا لجهودي في تغطية المعرض. موقّعة من المدير العام.</p></div></div>
     <div class="cert"><div class="im"><img src="cert_saqr.jpg" alt="شهادة شكر نادي الصقر"></div>
       <div class="bd"><div class="k lat">Al-Saqr FC</div><h3>شكر وتقدير من نادي الصقر</h3><p>تقديرًا لمساهمتي في دعم وتطبيق منظومة الحوكمة، وتعزيز جودة العمل المؤسسي. موقّعة من رئيس مجلس الإدارة والرئيس التنفيذي.</p></div></div>
     <div class="cert"><div class="im"><div class="ico">GCAM</div></div>
-      <div class="bd"><div class="k lat">License · 2025–2028</div><h3>رخصة أخصائي علاقات عامة</h3><p>من الهيئة العامة للإعلام المرئي والمسموع. ومعها شهادة شكر من المعرض الزراعي السعودي 2025.</p></div></div>
+      <div class="bd"><div class="k lat">License · 2025–2028</div><h3>رخصة أخصائي علاقات عامة</h3><p>رخصة مهنية من الجهة المنظمة للإعلام في المملكة، سارية حتى 2028.</p></div></div>
   </div>
 </div></section>
 
@@ -460,5 +479,10 @@ section{padding:100px 0}
   <div class="foot"><span class="sig">الخطاف</span><span>© 2026 علي الخطاف</span></div>
 </div></footer>
 
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('#jump a'));var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(x){}}}})},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})})();
+</script>
 </body>
 </html>
